@@ -16,6 +16,9 @@ test("animation 简写缺时长报错，带时长或关键字重置（none/unset
   assert.deepEqual(rules(".a{animation: fade 1s ease-out forwards;}\n@keyframes fade{}"), []);
   assert.deepEqual(rules(".a{animation: none !important;}\n@keyframes fade{}"), []);
   assert.deepEqual(rules("// Math.random() 仅注释不误报\n/* Date.now() */"), []);
+  assert.ok(rules("/* a */ const x = Math.random(); /* b */").includes("error:no-math-random"));
+  assert.ok(rules("<!-- a --><script>x=Date.now()</script><!-- b -->").includes("error:no-wall-clock"));
+  assert.ok(rules(".a{animation:none}.b{animation:fade ease}\n@keyframes fade{}").includes("error:fixed-duration"));
   assert.ok(rules(".a{animation-duration: auto}").includes("error:fixed-duration"));
 });
 test("timers / raf / 无限循环 / autoplay 仅警告", () => {

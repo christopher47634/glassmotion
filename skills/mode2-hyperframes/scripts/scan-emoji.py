@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scan HTML file for emoji characters (U+1F000+) that will render as boxes in snap chromium.
+"""Scan HTML file for emoji characters (U+1F000+ and common BMP emoji) that will render as boxes in snap chromium.
 
 Usage: python3 scripts/scan-emoji.py <html_file>
 
